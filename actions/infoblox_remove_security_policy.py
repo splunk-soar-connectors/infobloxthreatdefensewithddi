@@ -66,15 +66,25 @@ class RemoveSecurityPolicy(BaseAction):
         """
         endpoint = f"{consts.SECURITY_POLICY_ENDPOINT}/{security_policy_id}"
         self._connector.debug_print(f"Making DELETE request to endpoint: {endpoint}")
-        self._connector.save_progress(f"Sending request to remove security policy {security_policy_id}")
+        self._connector.save_progress(
+            f"Sending request to remove security policy {security_policy_id}"
+        )
 
-        ret_val, response = self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="delete")
+        ret_val, response = self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="delete"
+        )
 
         if phantom.is_fail(ret_val):
             # Check for specific error cases
             error_message = self._action_result.get_message() or ""
-            if "not found" in error_message.lower() or "404" in error_message or "existing security policy identifier" in error_message.lower():
-                return self._action_result.set_status(phantom.APP_ERROR, "Security Policy does not exist."), None
+            if (
+                "not found" in error_message.lower()
+                or "404" in error_message
+                or "existing security policy identifier" in error_message.lower()
+            ):
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Security Policy does not exist."
+                ), None
 
         return ret_val, response
 
@@ -93,10 +103,15 @@ class RemoveSecurityPolicy(BaseAction):
             self._action_result.add_data({})
 
         # Create summary
-        summary = {"security_policy_id": security_policy_id, "status_message": "Successfully deleted"}
+        summary = {
+            "security_policy_id": security_policy_id,
+            "status_message": "Successfully deleted",
+        }
         self._action_result.update_summary(summary)
 
-        success_message = consts.ACTION_REMOVE_SECURITY_POLICY_SUCCESS_RESPONSE.format(security_policy_id)
+        success_message = consts.ACTION_REMOVE_SECURITY_POLICY_SUCCESS_RESPONSE.format(
+            security_policy_id
+        )
         self._connector.save_progress(success_message)
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
@@ -129,7 +144,9 @@ class RemoveSecurityPolicy(BaseAction):
         ret_val, response = self.__make_delete_api_call(security_policy_id)
 
         if phantom.is_fail(ret_val):
-            self._connector.debug_print(f"API call failed with status: {self._action_result.get_status()}. Response: {response}")
+            self._connector.debug_print(
+                f"API call failed with status: {self._action_result.get_status()}. Response: {response}"
+            )
             self._connector.save_progress("Failed to delete security policy")
             return ret_val
 

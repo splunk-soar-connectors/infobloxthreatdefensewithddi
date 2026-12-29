@@ -35,9 +35,13 @@ class GetIqForTdInsightsAssets(BaseAction):
         Returns:
             int: phantom.APP_SUCCESS if validation passes, phantom.APP_ERROR otherwise
         """
-        self._connector.debug_print("Validating parameters for get IQ for TD insights assets action")
+        self._connector.debug_print(
+            "Validating parameters for get IQ for TD insights assets action"
+        )
 
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, self._param.get("insight_id"), "insight_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, self._param.get("insight_id"), "insight_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
@@ -46,12 +50,16 @@ class GetIqForTdInsightsAssets(BaseAction):
         if ip_address:
             for ip in [ip.strip() for ip in ip_address.split(",") if ip.strip()]:
                 if not self._connector.validator.validate_ip_address(ip):
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Invalid IP address format: {ip}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Invalid IP address format: {ip}"
+                    )
 
         # Validate is_verified if provided
         is_verified = self._param.get("is_verified")
         if is_verified:
-            ret_val, is_verified = self._connector.validator.validate_boolean(self._action_result, is_verified, "is_verified")
+            ret_val, is_verified = self._connector.validator.validate_boolean(
+                self._action_result, is_verified, "is_verified"
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
@@ -63,13 +71,17 @@ class GetIqForTdInsightsAssets(BaseAction):
                 self._action_result, limit, "limit", allow_zero=False, allow_negative=False
             )
             if phantom.is_fail(ret_val):
-                self._connector.debug_print(f"Limit validation failed: {self._action_result.get_message()}")
+                self._connector.debug_print(
+                    f"Limit validation failed: {self._action_result.get_message()}"
+                )
                 return ret_val
         return phantom.APP_SUCCESS
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Get IQ for TD insights assets"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Get IQ for TD insights assets")
+        )
 
     def __build_endpoint_and_params(self):
         """Build the endpoint and query parameters for the API call.
@@ -112,7 +124,9 @@ class GetIqForTdInsightsAssets(BaseAction):
             tuple: (status, response) - Status code and API response
         """
         self._connector.debug_print(f"Making API call to {endpoint} with params {params}")
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get", params=params)
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get", params=params
+        )
 
     def __process_response(self, response):
         """Process the API response and update action result.
@@ -179,7 +193,9 @@ class GetIqForTdInsightsAssets(BaseAction):
         if isinstance(response, dict) and "error" in response:
             error_message = response.get("error", "")
             if "not found" in str(error_message).lower():
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_INSIGHT_NOT_FOUND)
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INSIGHT_NOT_FOUND
+                )
 
         # Otherwise, return the status that was already set by the utility
         return self._action_result.get_status()

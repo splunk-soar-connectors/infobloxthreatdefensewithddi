@@ -30,7 +30,9 @@ class GetIqForTdInsightsEvents(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Get IQ for TD Insights Events"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Get IQ for TD Insights Events")
+        )
 
     def _validate_params(self):
         """
@@ -40,7 +42,9 @@ class GetIqForTdInsightsEvents(BaseAction):
         Returns:
             int: phantom.APP_SUCCESS if validation passes, phantom.APP_ERROR otherwise
         """
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, self._param.get("insight_id"), "insight_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, self._param.get("insight_id"), "insight_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
@@ -49,14 +53,18 @@ class GetIqForTdInsightsEvents(BaseAction):
         if detected_from:
             if not self._connector.validator.validate_rfc3339_datetime(detected_from):
                 return self._action_result.set_status(
-                    phantom.APP_ERROR, consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_from")
+                    phantom.APP_ERROR,
+                    consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_from"),
                 )
 
         # Validate detected_to parameter if provided
         detected_to = self._param.get("detected_to")
         if detected_to:
             if not self._connector.validator.validate_rfc3339_datetime(detected_to):
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_to"))
+                return self._action_result.set_status(
+                    phantom.APP_ERROR,
+                    consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_to"),
+                )
 
         # Validate limit parameter if provided
         limit = self._param.get("limit", consts.IQ_FOR_TD_INSIGHTS_EVENTS_DEFAULT_LIMIT)
@@ -76,7 +84,9 @@ class GetIqForTdInsightsEvents(BaseAction):
         if device_ip:
             for ip in [ip.strip() for ip in device_ip.split(",") if ip.strip()]:
                 if not self._connector.validator.validate_ip_address(ip):
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Invalid device IP address format: {ip}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Invalid device IP address format: {ip}"
+                    )
 
         return phantom.APP_SUCCESS
 
@@ -128,7 +138,9 @@ class GetIqForTdInsightsEvents(BaseAction):
         self._connector.debug_print(f"Query parameters: {params}")
 
         # Make the API call
-        ret_val, response = self._connector.util.make_rest_call(endpoint, self._action_result, params=params, method="get")
+        ret_val, response = self._connector.util.make_rest_call(
+            endpoint, self._action_result, params=params, method="get"
+        )
 
         if phantom.is_fail(ret_val):
             return ret_val, None
@@ -148,7 +160,9 @@ class GetIqForTdInsightsEvents(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for events field (actual API response structure)
         events = response.get("events")
@@ -165,7 +179,9 @@ class GetIqForTdInsightsEvents(BaseAction):
             self._action_result.update_summary(summary)
 
             # Return success with simple informative message
-            return self._action_result.set_status(phantom.APP_SUCCESS, "No events found for the specified insight ID")
+            return self._action_result.set_status(
+                phantom.APP_SUCCESS, "No events found for the specified insight ID"
+            )
 
         self._connector.debug_print("Processing insights events response")
 

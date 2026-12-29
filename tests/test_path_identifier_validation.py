@@ -25,14 +25,20 @@ def test_path_identifier_rejects_dot_only_values():
     action_result.set_status.return_value = phantom.APP_ERROR
 
     for value in (".", "..", " . ", "\t..\n"):
-        assert Validator().validate_path_identifier(action_result, value, "insight_id") == phantom.APP_ERROR
+        assert (
+            Validator().validate_path_identifier(action_result, value, "insight_id")
+            == phantom.APP_ERROR
+        )
 
 
 def test_path_identifier_allows_opaque_values():
     action_result = Mock()
 
     for value in ("insight.1", "%2e", "id/with/slash"):
-        assert Validator().validate_path_identifier(action_result, value, "insight_id") == phantom.APP_SUCCESS
+        assert (
+            Validator().validate_path_identifier(action_result, value, "insight_id")
+            == phantom.APP_SUCCESS
+        )
 
     action_result.set_status.assert_not_called()
 

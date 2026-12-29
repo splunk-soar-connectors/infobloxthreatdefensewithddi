@@ -36,7 +36,9 @@ class GetIqForTdInsightDetails(BaseAction):
         Returns:
             int: phantom.APP_SUCCESS if validation passes, phantom.APP_ERROR otherwise
         """
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, self._param.get("insight_id"), "insight_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, self._param.get("insight_id"), "insight_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
@@ -44,7 +46,9 @@ class GetIqForTdInsightDetails(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Get IQ for TD Insight Details"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Get IQ for TD Insight Details")
+        )
 
     def __make_api_call(self):
         """
@@ -56,10 +60,14 @@ class GetIqForTdInsightDetails(BaseAction):
         insight_id = self._param.get("insight_id")
         endpoint = consts.IQ_FOR_TD_INSIGHT_DETAILS_ENDPOINT.format(quote(str(insight_id), safe=""))
 
-        self._connector.debug_print(f"Making API call to get iq for td insight details for insight ID: {insight_id}")
+        self._connector.debug_print(
+            f"Making API call to get iq for td insight details for insight ID: {insight_id}"
+        )
         self._connector.debug_print(f"Endpoint: {endpoint}")
 
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get")
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get"
+        )
 
     def __handle_response(self, response):
         """
@@ -72,7 +80,9 @@ class GetIqForTdInsightDetails(BaseAction):
             int: phantom.APP_SUCCESS on successful processing, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         self._connector.debug_print("Processing insight details response")
 
@@ -92,7 +102,9 @@ class GetIqForTdInsightDetails(BaseAction):
         }
         self._action_result.update_summary(summary)
 
-        message = consts.ACTION_GET_INSIGHT_DETAILS_SUCCESS_RESPONSE.format(insight_id=summary["insight_id"])
+        message = consts.ACTION_GET_INSIGHT_DETAILS_SUCCESS_RESPONSE.format(
+            insight_id=summary["insight_id"]
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, message)
 

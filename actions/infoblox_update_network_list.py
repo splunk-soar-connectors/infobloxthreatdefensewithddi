@@ -56,7 +56,9 @@ class UpdateNetworkList(BaseAction):
             for item in items_param.split(","):
                 item = item.strip()
                 # Remove surrounding quotes if present
-                if (item.startswith('"') and item.endswith('"')) or (item.startswith("'") and item.endswith("'")):
+                if (item.startswith('"') and item.endswith('"')) or (
+                    item.startswith("'") and item.endswith("'")
+                ):
                     item = item[1:-1]
                 if item:  # Only add non-empty items
                     items_list.append(item)
@@ -65,7 +67,9 @@ class UpdateNetworkList(BaseAction):
 
             # Validate we have at least one valid item if provided
             if not self._items_list:
-                return self._action_result.set_status(phantom.APP_ERROR, "No valid items found in the items parameter")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "No valid items found in the items parameter"
+                )
         else:
             # Will be filled from existing network list data
             self._items_list = None
@@ -87,7 +91,9 @@ class UpdateNetworkList(BaseAction):
         endpoint = consts.NETWORK_LIST_DETAIL_ENDPOINT.format(network_list_id)
 
         # Make the GET call to retrieve current data
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get")
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get"
+        )
 
     def __make_api_call(self, current_data):
         """
@@ -127,7 +133,11 @@ class UpdateNetworkList(BaseAction):
 
         # Make the PUT call
         return self._connector.util.make_rest_call(
-            endpoint=endpoint, action_result=self._action_result, method="put", data=body, headers=headers
+            endpoint=endpoint,
+            action_result=self._action_result,
+            method="put",
+            data=body,
+            headers=headers,
         )
 
     def __handle_response(self, response):
@@ -154,7 +164,8 @@ class UpdateNetworkList(BaseAction):
         # Validate we have the expected fields
         if not isinstance(network_list_data, dict) or "id" not in network_list_data:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.ACTION_UPDATE_NETWORK_LIST_INVALID_RESPONSE.format(response=response)
+                phantom.APP_ERROR,
+                consts.ACTION_UPDATE_NETWORK_LIST_INVALID_RESPONSE.format(response=response),
             )
 
         # Add the response as data
@@ -172,7 +183,9 @@ class UpdateNetworkList(BaseAction):
         # Set the message
         self._action_result.set_status(
             phantom.APP_SUCCESS,
-            consts.ACTION_UPDATE_NETWORK_LIST_SUCCESS_RESPONSE.format(name=network_list_data.get("name"), id=network_list_data.get("id")),
+            consts.ACTION_UPDATE_NETWORK_LIST_SUCCESS_RESPONSE.format(
+                name=network_list_data.get("name"), id=network_list_data.get("id")
+            ),
         )
 
         return phantom.APP_SUCCESS

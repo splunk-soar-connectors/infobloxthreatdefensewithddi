@@ -44,9 +44,14 @@ class UndoIqForTdRecommendationAction(BaseAction):
         """
         audit_entry_id = self._param.get("audit_entry_id", "")
         if "," in audit_entry_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="audit_entry_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="audit_entry_id"),
+            )
 
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, audit_entry_id, "audit_entry_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, audit_entry_id, "audit_entry_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
@@ -54,7 +59,9 @@ class UndoIqForTdRecommendationAction(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Undo IQ for TD Recommendation Action"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Undo IQ for TD Recommendation Action")
+        )
 
     def __make_api_call(self):
         """
@@ -65,7 +72,9 @@ class UndoIqForTdRecommendationAction(BaseAction):
         """
         headers = {"Accept": "application/json"}
 
-        endpoint = consts.IQ_FOR_TD_INSIGHT_UNDO_ACTION_ENDPOINT.format(quote(str(self._param.get("audit_entry_id")), safe=""))
+        endpoint = consts.IQ_FOR_TD_INSIGHT_UNDO_ACTION_ENDPOINT.format(
+            quote(str(self._param.get("audit_entry_id")), safe="")
+        )
 
         return self._connector.util.make_rest_call(
             endpoint=endpoint,
@@ -85,7 +94,10 @@ class UndoIqForTdRecommendationAction(BaseAction):
             int: phantom.APP_SUCCESS if the response is well-formed, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict) or not isinstance(response.get("result"), dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object with a 'result' object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                "Invalid response format: expected JSON object with a 'result' object",
+            )
         return phantom.APP_SUCCESS
 
     def __handle_response(self, response):
@@ -110,10 +122,15 @@ class UndoIqForTdRecommendationAction(BaseAction):
 
         if status != "succeeded":
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.ACTION_UNDO_RECOMMENDATION_ACTION_FAILED.format(audit_entry_id=audit_entry_id)
+                phantom.APP_ERROR,
+                consts.ACTION_UNDO_RECOMMENDATION_ACTION_FAILED.format(
+                    audit_entry_id=audit_entry_id
+                ),
             )
 
-        message = consts.ACTION_UNDO_RECOMMENDATION_ACTION_SUCCESS_RESPONSE.format(action=undo_action, audit_entry_id=audit_entry_id)
+        message = consts.ACTION_UNDO_RECOMMENDATION_ACTION_SUCCESS_RESPONSE.format(
+            action=undo_action, audit_entry_id=audit_entry_id
+        )
         return self._action_result.set_status(phantom.APP_SUCCESS, message)
 
     def execute(self):
@@ -138,7 +155,9 @@ class UndoIqForTdRecommendationAction(BaseAction):
             return ret_val
 
         # Step 3: Make API call
-        self._connector.save_progress(f"Undoing recommendation action for audit entry ID: {self._param.get('audit_entry_id')}")
+        self._connector.save_progress(
+            f"Undoing recommendation action for audit entry ID: {self._param.get('audit_entry_id')}"
+        )
         ret_val, response = self.__make_api_call()
         if phantom.is_fail(ret_val):
             return ret_val

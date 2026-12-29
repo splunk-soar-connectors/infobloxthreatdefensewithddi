@@ -47,7 +47,11 @@ class GetNetworkList(BaseAction):
         network_list_id = self._param.get("network_list_id")
         if network_list_id is not None:
             ret_val, network_list_id = self._connector.validator.validate_integer(
-                self._action_result, network_list_id, "network_list_id", allow_zero=False, allow_negative=False
+                self._action_result,
+                network_list_id,
+                "network_list_id",
+                allow_zero=False,
+                allow_negative=False,
             )
             if phantom.is_fail(ret_val):
                 return ret_val
@@ -84,7 +88,10 @@ class GetNetworkList(BaseAction):
 
         # Make the GET call
         return self._connector.util.make_rest_call(
-            endpoint=consts.NETWORK_LIST_ENDPOINT, action_result=self._action_result, method="get", params=params
+            endpoint=consts.NETWORK_LIST_ENDPOINT,
+            action_result=self._action_result,
+            method="get",
+            params=params,
         )
 
     def __handle_response(self, response):
@@ -105,7 +112,9 @@ class GetNetworkList(BaseAction):
             # Return success with empty list if no results found
             self._action_result.add_data({"results": []})
             self._action_result.update_summary({"total_count": 0})
-            self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_GET_NETWORK_LIST_EMPTY_RESPONSE)
+            self._action_result.set_status(
+                phantom.APP_SUCCESS, consts.ACTION_GET_NETWORK_LIST_EMPTY_RESPONSE
+            )
             return phantom.APP_SUCCESS
 
         # Add the response data
@@ -120,7 +129,9 @@ class GetNetworkList(BaseAction):
         self._action_result.update_summary(summary)
 
         # Set success message
-        self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_GET_NETWORK_LIST_SUCCESS_RESPONSE.format(count=count))
+        self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_GET_NETWORK_LIST_SUCCESS_RESPONSE.format(count=count)
+        )
 
         return phantom.APP_SUCCESS
 

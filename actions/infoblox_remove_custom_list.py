@@ -68,7 +68,9 @@ class RemoveCustomList(BaseAction):
         self._connector.debug_print(f"Making DELETE request to endpoint: {endpoint}")
         self._connector.save_progress(f"Sending request to remove custom list {list_id}")
 
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="delete")
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="delete"
+        )
 
     def __handle_response(self, list_id):
         """Handle successful deletion and update action result.
@@ -118,7 +120,9 @@ class RemoveCustomList(BaseAction):
         ret_val, response = self.__make_delete_api_call(list_id)
 
         if phantom.is_fail(ret_val):
-            self._connector.debug_print(f"API call failed with status: {self._action_result.get_status()}. Response: {response}")
+            self._connector.debug_print(
+                f"API call failed with status: {self._action_result.get_status()}. Response: {response}"
+            )
             self._connector.save_progress("Failed to delete custom list")
             return ret_val
 

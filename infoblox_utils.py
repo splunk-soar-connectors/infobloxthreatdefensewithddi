@@ -64,7 +64,9 @@ class InfobloxUtils:
                 elif len(e.args) == 1:
                     error_msg = e.args[0]
         except Exception as e:
-            self._connector.error_print(f"Error occurred while fetching exception information. Details: {e!s}")
+            self._connector.error_print(
+                f"Error occurred while fetching exception information. Details: {e!s}"
+            )
 
         if not error_code:
             error_text = f"Error message: {error_msg}"
@@ -215,8 +217,12 @@ class InfobloxUtils:
 
         # Special handling for plain/text responses that might contain JSON
         # (specifically for the intel lookup results endpoint which returns JSON as plain/text)
-        elif "text/plain" in content_type and response.text and response.text.strip().startswith("{"):
-            self._connector.debug_print("Detected JSON data in plain/text response. Attempting to parse as JSON.")
+        elif (
+            "text/plain" in content_type and response.text and response.text.strip().startswith("{")
+        ):
+            self._connector.debug_print(
+                "Detected JSON data in plain/text response. Attempting to parse as JSON."
+            )
             try:
                 return self._process_json_response(response, action_result)
             except Exception as e:
@@ -228,10 +234,14 @@ class InfobloxUtils:
         # Required" page) rather than a useful diagnostic message, so surface a clear, actionable
         # error instead of dumping that raw text.
         if response.status_code == 401:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.ERROR_AUTHORIZATION_FAILED), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, consts.ERROR_AUTHORIZATION_FAILED), None
+            )
 
         if response.status_code == 403:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, consts.ERROR_ACCESS_FORBIDDEN), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, consts.ERROR_ACCESS_FORBIDDEN), None
+            )
 
         # Process an HTML response, Do this no matter what the api talks.
         # There is a high chance of a PROXY in between phantom and the rest of
@@ -285,7 +295,9 @@ class InfobloxUtils:
             try:
                 cached_api_key = encryption_helper.decrypt(cached_encrypted_api_key, asset_id)
             except Exception as e:
-                self._connector.debug_print(f"Unable to decrypt cached API key for customer ID cache check. Error: {e}")
+                self._connector.debug_print(
+                    f"Unable to decrypt cached API key for customer ID cache check. Error: {e}"
+                )
                 cached_api_key = None
             if cached_api_key and cached_api_key == api_key:
                 return cached_customer_id
@@ -305,7 +317,9 @@ class InfobloxUtils:
             return None
 
         if phantom.is_fail(ret_val) or not isinstance(response, dict):
-            self._connector.debug_print("Unable to retrieve Infoblox customer ID for request headers.")
+            self._connector.debug_print(
+                "Unable to retrieve Infoblox customer ID for request headers."
+            )
             return None
 
         results = response.get("results")
@@ -313,9 +327,13 @@ class InfobloxUtils:
         if customer_id:
             state[consts.STATE_KEY_CUSTOMER_ID] = customer_id
             try:
-                state[consts.STATE_KEY_CUSTOMER_ID_API_KEY_ENC] = encryption_helper.encrypt(api_key, asset_id)
+                state[consts.STATE_KEY_CUSTOMER_ID_API_KEY_ENC] = encryption_helper.encrypt(
+                    api_key, asset_id
+                )
             except Exception as e:
-                self._connector.debug_print(f"Unable to encrypt API key for customer ID cache. Error: {e}")
+                self._connector.debug_print(
+                    f"Unable to encrypt API key for customer ID cache. Error: {e}"
+                )
                 state.pop(consts.STATE_KEY_CUSTOMER_ID_API_KEY_ENC, None)
 
         return customer_id
@@ -462,7 +480,9 @@ class InfobloxUtils:
             self._connector.debug_print(f"Checking operator: {operator}, value: {value}")
 
             # Skip if value is already properly quoted
-            if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
+            if (value.startswith('"') and value.endswith('"')) or (
+                value.startswith("'") and value.endswith("'")
+            ):
                 self._connector.debug_print(f"Value {value} is already quoted - OK")
                 continue
 
@@ -567,7 +587,9 @@ class Validator:
         else:
             return (
                 phantom.APP_ERROR,
-                error_messages.get(indicator_type, f"Invalid {indicator_type} format: {indicator_value}"),
+                error_messages.get(
+                    indicator_type, f"Invalid {indicator_type} format: {indicator_value}"
+                ),
             )
 
     def validate_datetime(self, date_str):
@@ -633,7 +655,9 @@ class Validator:
         """
         return phantom.is_hash(hash_value)
 
-    def validate_integer(self, action_result, parameter, key, allow_zero=False, allow_negative=False, max_value=None):
+    def validate_integer(
+        self, action_result, parameter, key, allow_zero=False, allow_negative=False, max_value=None
+    ):
         """
         Validate if a given parameter is an integer.
 
@@ -671,19 +695,26 @@ class Validator:
 
             if not allow_zero and parameter == 0:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, consts.ERROR_ZERO_INT_PARAM.format(key=key)),
+                    action_result.set_status(
+                        phantom.APP_ERROR, consts.ERROR_ZERO_INT_PARAM.format(key=key)
+                    ),
                     None,
                 )
 
             if not allow_negative and parameter < 0:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, consts.ERROR_NEG_INT_PARAM.format(key=key)),
+                    action_result.set_status(
+                        phantom.APP_ERROR, consts.ERROR_NEG_INT_PARAM.format(key=key)
+                    ),
                     None,
                 )
 
             if max_value is not None and parameter > max_value:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, consts.ERROR_MAX_INT_PARAM.format(key=key, max_value=max_value)),
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        consts.ERROR_MAX_INT_PARAM.format(key=key, max_value=max_value),
+                    ),
                     None,
                 )
 
@@ -711,7 +742,9 @@ class Validator:
             return phantom.APP_SUCCESS, parameter.strip().lower() == "true"
 
         return (
-            action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_BOOL_PARAM.format(key=key)),
+            action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_INVALID_BOOL_PARAM.format(key=key)
+            ),
             None,
         )
 
@@ -737,13 +770,17 @@ class Validator:
             parameter = json.loads(parameter)
         except Exception:
             return (
-                action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_LIST_PARAM.format(key=key)),
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_LIST_PARAM.format(key=key)
+                ),
                 None,
             )
 
         if not isinstance(parameter, list):
             return (
-                action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_LIST_PARAM.format(key=key)),
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_LIST_PARAM.format(key=key)
+                ),
                 None,
             )
 
@@ -832,7 +869,9 @@ class Validator:
                 connector.debug_print(f"Checking operator: {operator}, value: {value}")
 
             # Skip if value is already properly quoted
-            if (value.startswith('"') and value.endswith('"')) or (value.startswith("'") and value.endswith("'")):
+            if (value.startswith('"') and value.endswith('"')) or (
+                value.startswith("'") and value.endswith("'")
+            ):
                 if connector:
                     connector.debug_print(f"Value {value} is already quoted - OK")
                 continue
@@ -923,13 +962,17 @@ class Validator:
             parameter = json.loads(parameter)
         except Exception:
             return (
-                action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)),
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)
+                ),
                 None,
             )
 
         if not isinstance(parameter, dict):
             return (
-                action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)),
+                action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_JSON_PARAM.format(key=key)
+                ),
                 None,
             )
 

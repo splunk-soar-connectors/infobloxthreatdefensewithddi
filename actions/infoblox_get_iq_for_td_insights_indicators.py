@@ -32,7 +32,9 @@ class GetIqForTdInsightsIndicators(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Get IQ for TD Insights Indicators"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Get IQ for TD Insights Indicators")
+        )
 
     def _validate_params(self):
         """
@@ -42,7 +44,9 @@ class GetIqForTdInsightsIndicators(BaseAction):
         Returns:
             int: phantom.APP_SUCCESS if validation passes, phantom.APP_ERROR otherwise
         """
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, self._param.get("insight_id"), "insight_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, self._param.get("insight_id"), "insight_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
@@ -50,7 +54,10 @@ class GetIqForTdInsightsIndicators(BaseAction):
         detected_at = self._param.get("detected_at")
         if detected_at:
             if not self._connector.validator.validate_rfc3339_datetime(detected_at):
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_at"))
+                return self._action_result.set_status(
+                    phantom.APP_ERROR,
+                    consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="detected_at"),
+                )
 
         # Validate limit parameter if provided
         limit = self._param.get("limit", consts.IQ_FOR_TD_INSIGHTS_DEFAULT_LIMIT)
@@ -95,11 +102,15 @@ class GetIqForTdInsightsIndicators(BaseAction):
         if limit is not None:
             params["limit"] = limit
 
-        self._connector.debug_print(f"Making API call to get insights indicators for insight ID: {insight_id}")
+        self._connector.debug_print(
+            f"Making API call to get insights indicators for insight ID: {insight_id}"
+        )
         self._connector.debug_print(f"Endpoint: {endpoint}")
         self._connector.debug_print(f"Query parameters: {params}")
 
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get", params=params)
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get", params=params
+        )
 
     def __handle_response(self, response):
         """
@@ -114,7 +125,9 @@ class GetIqForTdInsightsIndicators(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for indicators field (actual API response structure)
         indicators = response.get("indicators")
@@ -125,7 +138,9 @@ class GetIqForTdInsightsIndicators(BaseAction):
                 "total_indicators": 0,
             }
             self._action_result.update_summary(summary)
-            return self._action_result.set_status(phantom.APP_SUCCESS, "No indicators found for the specified insight ID")
+            return self._action_result.set_status(
+                phantom.APP_SUCCESS, "No indicators found for the specified insight ID"
+            )
 
         self._connector.debug_print("Processing insights indicators response")
 

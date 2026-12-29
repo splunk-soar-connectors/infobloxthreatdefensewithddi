@@ -46,7 +46,9 @@ class CreateSecurityPolicy(BaseAction):
                 try:
                     json.loads(value)
                 except json.JSONDecodeError as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Parameter '{param}' must be valid JSON: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Parameter '{param}' must be valid JSON: {e!s}"
+                    )
 
         # Validate comma-separated list parameters
         list_params = ["network_lists", "dfps", "roaming_device_groups"]
@@ -59,17 +61,22 @@ class CreateSecurityPolicy(BaseAction):
                     for item in items:
                         if not item.isdigit():
                             return self._action_result.set_status(
-                                phantom.APP_ERROR, f"Parameter '{param}' must contain comma-separated integer values"
+                                phantom.APP_ERROR,
+                                f"Parameter '{param}' must contain comma-separated integer values",
                             )
                 except Exception as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Parameter '{param}' format error: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Parameter '{param}' format error: {e!s}"
+                    )
 
         # Validate boolean string parameters
         boolean_params = ["block_dns_rebind_attack", "safe_search"]
         for param in boolean_params:
             value = self._param.get(param)
             if value and value.lower() not in ["true", "false"]:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Parameter '{param}' must be 'true' or 'false'")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Parameter '{param}' must be 'true' or 'false'"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -168,10 +175,14 @@ class CreateSecurityPolicy(BaseAction):
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         if "results" not in response:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         if not isinstance(response["results"], dict):
             return self._action_result.set_status(
@@ -220,7 +231,9 @@ class CreateSecurityPolicy(BaseAction):
 
         self._action_result.update_summary(summary)
 
-        success_message = consts.ACTION_CREATE_SECURITY_POLICY_SUCCESS_RESPONSE.format(policy_name, policy_id)
+        success_message = consts.ACTION_CREATE_SECURITY_POLICY_SUCCESS_RESPONSE.format(
+            policy_name, policy_id
+        )
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 
     def __validate_and_process_response(self, response):
@@ -267,8 +280,12 @@ class CreateSecurityPolicy(BaseAction):
         try:
             ret_val, response = self.__build_payload_and_create_policy()
         except Exception as e:
-            self._connector.debug_print(f"Error building request payload and creating policy: {e!s}")
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error building request payload and creating policy: {e!s}")
+            self._connector.debug_print(
+                f"Error building request payload and creating policy: {e!s}"
+            )
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error building request payload and creating policy: {e!s}"
+            )
 
         if phantom.is_fail(ret_val):
             # Check for duplicate name error

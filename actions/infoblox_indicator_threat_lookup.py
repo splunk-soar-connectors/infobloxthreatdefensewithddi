@@ -45,7 +45,9 @@ class IndicatorThreatLookup(BaseAction):
         # Validate indicator format based on type if an indicator value is provided
         if indicator_value:
             # Use the validator methods from utils
-            ret_val, error_msg = self._connector.validator.validate_indicator_value(self._action_result, indicator_type, indicator_value)
+            ret_val, error_msg = self._connector.validator.validate_indicator_value(
+                self._action_result, indicator_type, indicator_value
+            )
 
             if phantom.is_fail(ret_val):
                 # Set the error message and return error status
@@ -55,7 +57,9 @@ class IndicatorThreatLookup(BaseAction):
         limit = self._param.get("limit")
         if limit is not None:
             # Use the existing validation method for integers
-            ret_val, limit = self._connector.validator.validate_integer(self._action_result, limit, "limit", allow_zero=False)
+            ret_val, limit = self._connector.validator.validate_integer(
+                self._action_result, limit, "limit", allow_zero=False
+            )
             if phantom.is_fail(ret_val):
                 return phantom.APP_ERROR
 
@@ -63,7 +67,9 @@ class IndicatorThreatLookup(BaseAction):
             if limit > consts.MAX_LIMIT:
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
-                    consts.ERROR_INVALID_INT_RANGE.format(key="limit", min_value=1, max_value=consts.MAX_LIMIT),
+                    consts.ERROR_INVALID_INT_RANGE.format(
+                        key="limit", min_value=1, max_value=consts.MAX_LIMIT
+                    ),
                 )
 
         # Validate expiration date format if provided
@@ -118,7 +124,10 @@ class IndicatorThreatLookup(BaseAction):
 
         # Make the GET call
         return self._connector.util.make_rest_call(
-            endpoint=consts.TIDE_THREAT_ENDPOINT, action_result=self._action_result, method="get", params=params
+            endpoint=consts.TIDE_THREAT_ENDPOINT,
+            action_result=self._action_result,
+            method="get",
+            params=params,
         )
 
     def __handle_response(self, response):
@@ -134,7 +143,9 @@ class IndicatorThreatLookup(BaseAction):
         if not response:
             return self._action_result.set_status(
                 phantom.APP_ERROR,
-                consts.ACTION_INDICATOR_THREAT_LOOKUP_ERROR.format(error="Empty response from server"),
+                consts.ACTION_INDICATOR_THREAT_LOOKUP_ERROR.format(
+                    error="Empty response from server"
+                ),
             )
 
         # Add the entire response as data
@@ -155,9 +166,14 @@ class IndicatorThreatLookup(BaseAction):
 
         # Set appropriate message based on results
         if count > 0:
-            self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_INDICATOR_THREAT_LOOKUP_SUCCESS_RESPONSE.format(count=count))
+            self._action_result.set_status(
+                phantom.APP_SUCCESS,
+                consts.ACTION_INDICATOR_THREAT_LOOKUP_SUCCESS_RESPONSE.format(count=count),
+            )
         else:
-            self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_INDICATOR_THREAT_LOOKUP_NO_RESULTS)
+            self._action_result.set_status(
+                phantom.APP_SUCCESS, consts.ACTION_INDICATOR_THREAT_LOOKUP_NO_RESULTS
+            )
 
         return phantom.APP_SUCCESS
 

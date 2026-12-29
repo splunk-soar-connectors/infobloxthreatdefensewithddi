@@ -57,10 +57,14 @@ class TestConnectivity(BaseAction):
                 )
             else:
                 self._connector.save_progress("Unexpected response format")
-                return self._action_result.set_status(phantom.APP_ERROR, "Unexpected response format from server")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Unexpected response format from server"
+                )
         else:
             self._connector.save_progress("Empty or invalid response")
-            return self._action_result.set_status(phantom.APP_ERROR, "Empty or invalid response from server")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Empty or invalid response from server"
+            )
 
     def execute(self):
         """Execute test connectivity action.

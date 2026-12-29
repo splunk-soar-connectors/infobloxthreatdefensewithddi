@@ -39,14 +39,19 @@ class UpdateIqForTdInsightStatus(BaseAction):
         status = self._param.get("status")
         if status not in consts.IQ_FOR_TD_INSIGHT_STATUS_VALUES:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.ERROR_INVALID_SELECTION.format("status", ", ".join(consts.IQ_FOR_TD_INSIGHT_STATUS_VALUES))
+                phantom.APP_ERROR,
+                consts.ERROR_INVALID_SELECTION.format(
+                    "status", ", ".join(consts.IQ_FOR_TD_INSIGHT_STATUS_VALUES)
+                ),
             )
 
         return phantom.APP_SUCCESS
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Update IQ for TD Insight Status"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Update IQ for TD Insight Status")
+        )
 
     def __build_payload(self):
         """
@@ -78,7 +83,9 @@ class UpdateIqForTdInsightStatus(BaseAction):
         """
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
 
-        self._connector.debug_print(f"Updating insight {payload.get('insight_id')} to status {payload.get('status')}")
+        self._connector.debug_print(
+            f"Updating insight {payload.get('insight_id')} to status {payload.get('status')}"
+        )
 
         return self._connector.util.make_rest_call(
             endpoint=consts.IQ_FOR_TD_INSIGHT_STATUS_ENDPOINT,
@@ -115,7 +122,9 @@ class UpdateIqForTdInsightStatus(BaseAction):
         summary = {"insight_id": insight_id, "status": status}
         self._action_result.update_summary(summary)
 
-        message = consts.ACTION_UPDATE_INSIGHT_STATUS_SUCCESS_RESPONSE.format(status=status, insight_id=insight_id)
+        message = consts.ACTION_UPDATE_INSIGHT_STATUS_SUCCESS_RESPONSE.format(
+            status=status, insight_id=insight_id
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, message)
 
@@ -145,7 +154,9 @@ class UpdateIqForTdInsightStatus(BaseAction):
         payload = self.__build_payload()
 
         # Step 4: Make API call
-        self._connector.save_progress(f"Updating status for insight ID: {self._param.get('insight_id')}")
+        self._connector.save_progress(
+            f"Updating status for insight ID: {self._param.get('insight_id')}"
+        )
         ret_val, response = self.__make_api_call(payload)
         if phantom.is_fail(ret_val):
             return ret_val

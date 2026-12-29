@@ -40,7 +40,9 @@ class IpAssetDataLookup(BaseAction):
         for param in string_params:
             value = self._param.get(param)
             if value is not None and not isinstance(value, str):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Parameter '{param}' must be a string")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Parameter '{param}' must be a string"
+                )
 
         # Validate integer parameters with specific rules
         # limit parameter: 1-1000 range
@@ -153,10 +155,14 @@ class IpAssetDataLookup(BaseAction):
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         if "results" not in response:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         if not isinstance(response["results"], list):
             return self._action_result.set_status(
@@ -269,7 +275,9 @@ class IpAssetDataLookup(BaseAction):
         if phantom.is_fail(ret_val):
             # Check for filter syntax errors in response
             error_message = self._action_result.get_message() or ""
-            filter_error_check = self._connector.util.check_filter_error_in_response(self._action_result, error_message, "ip_filter")
+            filter_error_check = self._connector.util.check_filter_error_in_response(
+                self._action_result, error_message, "ip_filter"
+            )
             if phantom.is_fail(filter_error_check):
                 return filter_error_check
             return ret_val

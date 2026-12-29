@@ -46,7 +46,11 @@ class UpdateSecurityPolicy(BaseAction):
         security_policy_id = self._param.get("security_policy_id")
         if security_policy_id is not None:
             ret_val, security_policy_id = self._connector.validator.validate_integer(
-                self._action_result, security_policy_id, "security_policy_id", allow_zero=False, allow_negative=False
+                self._action_result,
+                security_policy_id,
+                "security_policy_id",
+                allow_zero=False,
+                allow_negative=False,
             )
             if phantom.is_fail(ret_val):
                 return ret_val
@@ -65,14 +69,18 @@ class UpdateSecurityPolicy(BaseAction):
                             '"policy_name": "policy1", "redirect_name": "redirect1"}]',
                         )
                 except json.JSONDecodeError as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Rules parameter contains invalid JSON: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Rules parameter contains invalid JSON: {e!s}"
+                    )
 
         # Validate network_lists parameter if provided
         network_lists = self._param.get("network_lists")
         if network_lists:
             if network_lists.strip().lower() != "empty":
                 try:
-                    network_list_ids = [int(x.strip()) for x in network_lists.split(",") if x.strip()]
+                    network_list_ids = [
+                        int(x.strip()) for x in network_lists.split(",") if x.strip()
+                    ]
                     for nid in network_list_ids:
                         if nid <= 0:
                             return self._action_result.set_status(
@@ -99,7 +107,8 @@ class UpdateSecurityPolicy(BaseAction):
                             )
                 except ValueError:
                     return self._action_result.set_status(
-                        phantom.APP_ERROR, "DFPS parameter must be comma-separated integers. Example: '12456, 12458'"
+                        phantom.APP_ERROR,
+                        "DFPS parameter must be comma-separated integers. Example: '12456, 12458'",
                     )
 
         # Validate roaming_device_groups parameter if provided
@@ -107,7 +116,9 @@ class UpdateSecurityPolicy(BaseAction):
         if roaming_device_groups:
             if roaming_device_groups.strip().lower() != "empty":
                 try:
-                    rdg_ids = [int(x.strip()) for x in roaming_device_groups.split(",") if x.strip()]
+                    rdg_ids = [
+                        int(x.strip()) for x in roaming_device_groups.split(",") if x.strip()
+                    ]
                     for rid in rdg_ids:
                         if rid <= 0:
                             return self._action_result.set_status(
@@ -124,13 +135,17 @@ class UpdateSecurityPolicy(BaseAction):
         block_dns_rebind_attack = self._param.get("block_dns_rebind_attack")
         if block_dns_rebind_attack:
             if block_dns_rebind_attack.lower() not in ["true", "false"]:
-                return self._action_result.set_status(phantom.APP_ERROR, "Block DNS Rebinding parameter must be 'true' or 'false'")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Block DNS Rebinding parameter must be 'true' or 'false'"
+                )
 
         # Validate safe_search parameter if provided
         safe_search = self._param.get("safe_search")
         if safe_search:
             if safe_search.lower() not in ["true", "false"]:
-                return self._action_result.set_status(phantom.APP_ERROR, "Safe Search parameter must be 'true' or 'false'")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Safe Search parameter must be 'true' or 'false'"
+                )
 
         # Validate tags parameter if provided
         tags = self._param.get("tags")
@@ -144,7 +159,9 @@ class UpdateSecurityPolicy(BaseAction):
                             'Tags parameter must be a JSON object. Example: \'{"category": "security", "priority": "high"}\'',
                         )
                 except json.JSONDecodeError as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Tags parameter contains invalid JSON: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Tags parameter contains invalid JSON: {e!s}"
+                    )
 
         # Validate additional_parameters parameter if provided
         additional_parameters = self._param.get("additional_parameters")
@@ -158,7 +175,9 @@ class UpdateSecurityPolicy(BaseAction):
                             'Additional Parameters must be a JSON object. Example: \'{"precedence": 10, "doh_enabled": true}\'',
                         )
                 except json.JSONDecodeError as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Additional Parameters contains invalid JSON: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Additional Parameters contains invalid JSON: {e!s}"
+                    )
 
         return phantom.APP_SUCCESS
 
@@ -175,7 +194,9 @@ class UpdateSecurityPolicy(BaseAction):
         endpoint = f"{consts.SECURITY_POLICY_ENDPOINT}/{security_policy_id}"
         params = {"include_access_codes": "true"}
 
-        self._connector.debug_print(f"Retrieving existing security policy with ID: {security_policy_id}")
+        self._connector.debug_print(
+            f"Retrieving existing security policy with ID: {security_policy_id}"
+        )
 
         ret_val, response = self._connector.util.make_rest_call(
             endpoint=endpoint, action_result=self._action_result, method="get", params=params
@@ -188,7 +209,9 @@ class UpdateSecurityPolicy(BaseAction):
         policy_data = response.get("results")
         if not policy_data:
             return (
-                self._action_result.set_status(phantom.APP_ERROR, f"Security policy with ID {security_policy_id} not found"),
+                self._action_result.set_status(
+                    phantom.APP_ERROR, f"Security policy with ID {security_policy_id} not found"
+                ),
                 None,
             )
 
@@ -238,7 +261,9 @@ class UpdateSecurityPolicy(BaseAction):
             if network_lists.strip().lower() == "empty":
                 payload["network_lists"] = []
             else:
-                payload["network_lists"] = [int(x.strip()) for x in network_lists.split(",") if x.strip()]
+                payload["network_lists"] = [
+                    int(x.strip()) for x in network_lists.split(",") if x.strip()
+                ]
 
         # Handle dfps parameter
         dfps = self._param.get("dfps")
@@ -254,7 +279,9 @@ class UpdateSecurityPolicy(BaseAction):
             if roaming_device_groups.strip().lower() == "empty":
                 payload["roaming_device_groups"] = []
             else:
-                payload["roaming_device_groups"] = [int(x.strip()) for x in roaming_device_groups.split(",") if x.strip()]
+                payload["roaming_device_groups"] = [
+                    int(x.strip()) for x in roaming_device_groups.split(",") if x.strip()
+                ]
 
         # Handle boolean parameters
         block_dns_rebind_attack = self._param.get("block_dns_rebind_attack")
@@ -299,7 +326,9 @@ class UpdateSecurityPolicy(BaseAction):
         self._connector.debug_print(f"Updating security policy with ID: {security_policy_id}")
         self._connector.debug_print(f"Update payload: {json.dumps(payload, indent=2)}")
 
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="put", data=payload)
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="put", data=payload
+        )
 
     def __handle_response(self, response):
         """
@@ -314,12 +343,16 @@ class UpdateSecurityPolicy(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for results field
         results = response.get("results")
         if results is None:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         self._connector.debug_print("Processing security policy update response")
 
@@ -346,7 +379,9 @@ class UpdateSecurityPolicy(BaseAction):
         self._action_result.update_summary(summary)
 
         # Generate success message
-        success_message = consts.ACTION_UPDATE_SECURITY_POLICY_SUCCESS_RESPONSE.format(name=policy_name, id=policy_id)
+        success_message = consts.ACTION_UPDATE_SECURITY_POLICY_SUCCESS_RESPONSE.format(
+            name=policy_name, id=policy_id
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 
@@ -375,7 +410,9 @@ class UpdateSecurityPolicy(BaseAction):
 
         # Step 3: Get existing policy data
         security_policy_id = self._param.get("security_policy_id")
-        self._connector.save_progress(f"Retrieving existing security policy with ID: {security_policy_id}")
+        self._connector.save_progress(
+            f"Retrieving existing security policy with ID: {security_policy_id}"
+        )
         ret_val, existing_policy = self.__get_existing_policy(security_policy_id)
         if phantom.is_fail(ret_val):
             return ret_val

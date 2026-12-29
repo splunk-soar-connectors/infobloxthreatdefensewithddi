@@ -43,7 +43,9 @@ class GetCustomList(BaseAction):
                 self._action_result, limit, "limit", allow_zero=False, allow_negative=False
             )
             if phantom.is_fail(ret_val):
-                self._connector.debug_print(f"Limit validation failed: {self._action_result.get_message()}")
+                self._connector.debug_print(
+                    f"Limit validation failed: {self._action_result.get_message()}"
+                )
                 return ret_val
 
         # Validate offset if provided (must be a non-negative integer)
@@ -54,7 +56,9 @@ class GetCustomList(BaseAction):
                 self._action_result, offset, "offset", allow_zero=True, allow_negative=False
             )
             if phantom.is_fail(ret_val):
-                self._connector.debug_print(f"Offset validation failed: {self._action_result.get_message()}")
+                self._connector.debug_print(
+                    f"Offset validation failed: {self._action_result.get_message()}"
+                )
                 return ret_val
 
             # Validate custom_list_id if provided (must be an integer)
@@ -69,7 +73,9 @@ class GetCustomList(BaseAction):
                     allow_negative=False,
                 )
             if phantom.is_fail(ret_val):
-                self._connector.debug_print(f"ID validation failed: {self._action_result.get_message()}")
+                self._connector.debug_print(
+                    f"ID validation failed: {self._action_result.get_message()}"
+                )
                 return ret_val
 
         # Check if name is provided without type
@@ -114,7 +120,9 @@ class GetCustomList(BaseAction):
         # Rule 1: If both ID and Name are provided, prioritize ID
         if custom_list_id:
             # Single ID - use direct endpoint
-            self._connector.debug_print(f"Single ID provided: {custom_list_id}, using direct endpoint")
+            self._connector.debug_print(
+                f"Single ID provided: {custom_list_id}, using direct endpoint"
+            )
             endpoint = f"{consts.NAMED_LIST_ENDPOINT}/{custom_list_id}"
 
             self._connector.debug_print(f"Using endpoint: {endpoint} with params: {params}")
@@ -180,7 +188,9 @@ class GetCustomList(BaseAction):
                 # Create summary
                 summary = {"total_objects": len(response["results"])}
 
-                message = consts.ACTION_GET_NAMED_LIST_SUCCESS_MULTIPLE.format(len(response["results"]))
+                message = consts.ACTION_GET_NAMED_LIST_SUCCESS_MULTIPLE.format(
+                    len(response["results"])
+                )
 
             else:
                 # Single custom list - convert to list format for consistent data paths
@@ -210,7 +220,11 @@ class GetCustomList(BaseAction):
             self._action_result.add_data({"results": [response]})
 
             # Create summary
-            summary = {"total_objects": 1, "custom_list_id": response.get("id"), "name": response.get("name")}
+            summary = {
+                "total_objects": 1,
+                "custom_list_id": response.get("id"),
+                "name": response.get("name"),
+            }
 
             message = consts.ACTION_GET_NAMED_LIST_SUCCESS_SINGLE
 
@@ -233,7 +247,9 @@ class GetCustomList(BaseAction):
         if isinstance(response, dict) and "error" in response:
             error_message = response.get("error")
             if "not found" in str(error_message).lower():
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_NAMED_LIST_NOT_FOUND)
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_NAMED_LIST_NOT_FOUND
+                )
 
         # Otherwise, return the status that was already set by the utility
         return self._action_result.get_status()

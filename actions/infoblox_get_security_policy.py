@@ -44,7 +44,9 @@ class GetSecurityPolicy(BaseAction):
         for param in string_params:
             value = self._param.get(param)
             if value is not None and not isinstance(value, str):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Parameter '{param}' must be a string")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Parameter '{param}' must be a string"
+                )
 
         # limit parameter: 1-1000 range
         limit = self._param.get("limit")
@@ -80,13 +82,17 @@ class GetSecurityPolicy(BaseAction):
         # Validate tag filters for proper quote usage
         tag_filter = self._param.get("tag_filter")
         if tag_filter:
-            ret_val = self._connector.validator.validate_filter_quotes(self._action_result, tag_filter, self._connector)
+            ret_val = self._connector.validator.validate_filter_quotes(
+                self._action_result, tag_filter, self._connector
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
         tag_sort_filter = self._param.get("tag_sort_filter")
         if tag_sort_filter:
-            ret_val = self._connector.validator.validate_filter_quotes(self._action_result, tag_sort_filter, self._connector)
+            ret_val = self._connector.validator.validate_filter_quotes(
+                self._action_result, tag_sort_filter, self._connector
+            )
             if phantom.is_fail(ret_val):
                 return ret_val
 
@@ -169,10 +175,14 @@ class GetSecurityPolicy(BaseAction):
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         if "results" not in response:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         if not isinstance(response["results"], list):
             return self._action_result.set_status(
@@ -272,7 +282,9 @@ class GetSecurityPolicy(BaseAction):
             params = self.__build_query_params()
         except Exception as e:
             self._connector.debug_print(f"Error building query parameters: {e!s}")
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error building query parameters: {e!s}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error building query parameters: {e!s}"
+            )
 
         # Step 4: Make REST call to get security policies
         self._connector.save_progress("Retrieving security policies")

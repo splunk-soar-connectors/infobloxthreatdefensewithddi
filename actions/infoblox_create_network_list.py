@@ -41,14 +41,18 @@ class CreateNetworkList(BaseAction):
         for item in items_param.split(","):
             item = item.strip()
             # Remove surrounding quotes if present
-            if (item.startswith('"') and item.endswith('"')) or (item.startswith("'") and item.endswith("'")):
+            if (item.startswith('"') and item.endswith('"')) or (
+                item.startswith("'") and item.endswith("'")
+            ):
                 item = item[1:-1]
             if item:  # Only add non-empty items
                 items_list.append(item)
 
         # Validate we have at least one valid item
         if not items_list:
-            return self._action_result.set_status(phantom.APP_ERROR, "No valid items found in the items parameter")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "No valid items found in the items parameter"
+            )
 
         # Store the parsed items for later use
         self._items_list = items_list
@@ -103,7 +107,8 @@ class CreateNetworkList(BaseAction):
         # Validate we have the expected fields
         if not isinstance(network_list_data, dict) or "id" not in network_list_data:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.ACTION_CREATE_NETWORK_LIST_INVALID_RESPONSE.format(response=response)
+                phantom.APP_ERROR,
+                consts.ACTION_CREATE_NETWORK_LIST_INVALID_RESPONSE.format(response=response),
             )
 
         # Add the response as data
@@ -121,7 +126,9 @@ class CreateNetworkList(BaseAction):
         # Set the message
         self._action_result.set_status(
             phantom.APP_SUCCESS,
-            consts.ACTION_CREATE_NETWORK_LIST_SUCCESS_RESPONSE.format(name=network_list_data.get("name"), id=network_list_data.get("id")),
+            consts.ACTION_CREATE_NETWORK_LIST_SUCCESS_RESPONSE.format(
+                name=network_list_data.get("name"), id=network_list_data.get("id")
+            ),
         )
 
         return phantom.APP_SUCCESS

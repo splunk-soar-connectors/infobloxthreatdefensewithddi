@@ -36,7 +36,11 @@ class UpdateCustomListItems(BaseAction):
         # Validate custom_list_id parameter
         custom_list_id = self._param.get("custom_list_id")
         ret_val, custom_list_id = self._connector.validator.validate_integer(
-            self._action_result, custom_list_id, "custom_list_id", allow_zero=False, allow_negative=False
+            self._action_result,
+            custom_list_id,
+            "custom_list_id",
+            allow_zero=False,
+            allow_negative=False,
         )
         if phantom.is_fail(ret_val):
             return ret_val
@@ -59,14 +63,18 @@ class UpdateCustomListItems(BaseAction):
         for item in items_param.split(","):
             item = item.strip()
             # Remove surrounding quotes if present
-            if (item.startswith('"') and item.endswith('"')) or (item.startswith("'") and item.endswith("'")):
+            if (item.startswith('"') and item.endswith('"')) or (
+                item.startswith("'") and item.endswith("'")
+            ):
                 item = item[1:-1]
             if item:  # Only add non-empty items
                 items_list.append(item)
 
         # Validate we have at least one valid item
         if not items_list:
-            return self._action_result.set_status(phantom.APP_ERROR, "No valid items found in the items parameter")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "No valid items found in the items parameter"
+            )
 
         # Store the parsed items for later use
         self._items_list = items_list
@@ -90,13 +98,17 @@ class UpdateCustomListItems(BaseAction):
         endpoint = f"{consts.NAMED_LIST_ENDPOINT}/{custom_list_id}"
         self._connector.debug_print(f"Checking if custom list exists: {endpoint}")
 
-        ret_val, response = self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get")
+        ret_val, response = self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get"
+        )
 
         if phantom.is_fail(ret_val):
             error_message = self._action_result.get_message() or ""
             if "not found" in error_message.lower() or "404" in error_message:
                 return (
-                    self._action_result.set_status(phantom.APP_ERROR, f"custom List not found with ID: {custom_list_id}"),
+                    self._action_result.set_status(
+                        phantom.APP_ERROR, f"custom List not found with ID: {custom_list_id}"
+                    ),
                     None,
                 )
             return ret_val, None
@@ -117,7 +129,11 @@ class UpdateCustomListItems(BaseAction):
         item_list = self._items_list
 
         # Build payload based on action using correct API structure
-        payload = {"deleted_items_described": [], "inserted_items_described": [], "updated_items_described": []}
+        payload = {
+            "deleted_items_described": [],
+            "inserted_items_described": [],
+            "updated_items_described": [],
+        }
 
         if action == "Add":
             # Add items to inserted_items_described array
@@ -162,12 +178,16 @@ class UpdateCustomListItems(BaseAction):
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for expected response fields based on actual API structure
         expected_fields = ["deleted_items", "inserted_items", "updated_items"]
         if not any(field in response for field in expected_fields):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing expected fields")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing expected fields"
+            )
 
         return phantom.APP_SUCCESS
 
@@ -213,9 +233,13 @@ class UpdateCustomListItems(BaseAction):
 
         # Generate success message based on action performed
         if action == "Add":
-            success_message = consts.ACTION_UPDATE_NAMED_LIST_ITEMS_SUCCESS_RESPONSE.format("added", len(inserted_items), custom_list_id)
+            success_message = consts.ACTION_UPDATE_NAMED_LIST_ITEMS_SUCCESS_RESPONSE.format(
+                "added", len(inserted_items), custom_list_id
+            )
         else:
-            success_message = consts.ACTION_UPDATE_NAMED_LIST_ITEMS_SUCCESS_RESPONSE.format("removed", len(deleted_items), custom_list_id)
+            success_message = consts.ACTION_UPDATE_NAMED_LIST_ITEMS_SUCCESS_RESPONSE.format(
+                "removed", len(deleted_items), custom_list_id
+            )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 

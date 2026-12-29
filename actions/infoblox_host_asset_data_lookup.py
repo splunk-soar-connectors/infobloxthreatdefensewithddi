@@ -128,12 +128,16 @@ class HostAssetDataLookup(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for results array
         results = response.get("results")
         if results is None:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         self._connector.debug_print("Processing IPAM hosts response")
 
@@ -161,7 +165,9 @@ class HostAssetDataLookup(BaseAction):
         self._action_result.update_summary(summary)
 
         # Generate success message
-        success_message = consts.ACTION_HOST_ASSET_DATA_LOOKUP_SUCCESS_RESPONSE.format(count=total_hosts)
+        success_message = consts.ACTION_HOST_ASSET_DATA_LOOKUP_SUCCESS_RESPONSE.format(
+            count=total_hosts
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 

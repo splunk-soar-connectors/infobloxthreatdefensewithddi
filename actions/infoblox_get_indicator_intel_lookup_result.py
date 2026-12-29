@@ -26,11 +26,15 @@ class GetIndicatorIntelLookupResult(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Get Indicator Intel Lookup Result"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Get Indicator Intel Lookup Result")
+        )
 
     def _validate_params(self):
         """Reject identifiers that would remain path-special after URL quoting."""
-        return self._connector.validator.validate_path_identifier(self._action_result, self._param.get("job_id"), "job_id")
+        return self._connector.validator.validate_path_identifier(
+            self._action_result, self._param.get("job_id"), "job_id"
+        )
 
     def __make_api_call(self):
         """
@@ -46,7 +50,9 @@ class GetIndicatorIntelLookupResult(BaseAction):
         endpoint = f"{consts.INDICATOR_INTEL_LOOKUP_JOBS_ENDPOINT}/{job_id}/results"
 
         # Make the GET call to retrieve results
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get")
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get"
+        )
 
     def __handle_response(self, response):
         """
@@ -61,14 +67,20 @@ class GetIndicatorIntelLookupResult(BaseAction):
         if not response:
             return self._action_result.set_status(
                 phantom.APP_ERROR,
-                consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_ERROR.format(error="Empty response from server"),
+                consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_ERROR.format(
+                    error="Empty response from server"
+                ),
             )
 
         # Add the entire response as data
         self._action_result.add_data(response)
 
         # Create summary with key info
-        summary = {"state": response.get("state"), "status": response.get("status"), "job_id": response.get("job_id")}
+        summary = {
+            "state": response.get("state"),
+            "status": response.get("status"),
+            "job_id": response.get("job_id"),
+        }
 
         # Get the count of result records
         results = response.get("results", [])
@@ -82,13 +94,19 @@ class GetIndicatorIntelLookupResult(BaseAction):
         job_status = response.get("status", "").lower()
 
         if job_state == "completed" and job_status == "success":
-            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_SUCCESS_RESPONSE.format(count=len(results), job_id=response.get("job_id"))
+            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_SUCCESS_RESPONSE.format(
+                count=len(results), job_id=response.get("job_id")
+            )
             status = phantom.APP_SUCCESS
         elif job_state == "completed" and job_status != "success":
-            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_FAILED.format(job_id=response.get("job_id"), status=job_status)
+            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_FAILED.format(
+                job_id=response.get("job_id"), status=job_status
+            )
             status = phantom.APP_ERROR
         elif job_state == "in_progress":
-            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_IN_PROGRESS.format(job_id=response.get("job_id"))
+            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_IN_PROGRESS.format(
+                job_id=response.get("job_id")
+            )
             status = phantom.APP_SUCCESS
         else:
             message = consts.ACTION_INDICATOR_INTEL_LOOKUP_RESULT_UNKNOWN.format(

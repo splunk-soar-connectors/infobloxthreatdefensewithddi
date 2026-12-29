@@ -27,7 +27,9 @@ class InitiateIndicatorIntelLookup(BaseAction):
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Initiate Indicator Intel Lookup"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Initiate Indicator Intel Lookup")
+        )
 
     def __validate_params(self):
         """
@@ -51,7 +53,9 @@ class InitiateIndicatorIntelLookup(BaseAction):
         indicator_value = self._param.get("indicator_value")
 
         # Use the generic indicator validator
-        ret_val, error_msg = self._connector.validator.validate_indicator_value(self._action_result, indicator_type, indicator_value)
+        ret_val, error_msg = self._connector.validator.validate_indicator_value(
+            self._action_result, indicator_type, indicator_value
+        )
         if phantom.is_fail(ret_val):
             return self._action_result.set_status(phantom.APP_ERROR, error_msg)
 
@@ -92,7 +96,9 @@ class InitiateIndicatorIntelLookup(BaseAction):
             params["wait"] = "true"
 
         # Make the GET call
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get", params=params)
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get", params=params
+        )
 
     def __handle_response(self, response):
         """
@@ -106,7 +112,10 @@ class InitiateIndicatorIntelLookup(BaseAction):
         """
         if not response:
             return self._action_result.set_status(
-                phantom.APP_ERROR, consts.ACTION_INDICATOR_INTEL_LOOKUP_ERROR.format(error="Empty response from server")
+                phantom.APP_ERROR,
+                consts.ACTION_INDICATOR_INTEL_LOOKUP_ERROR.format(
+                    error="Empty response from server"
+                ),
             )
 
         # Add the entire response as data
@@ -129,9 +138,13 @@ class InitiateIndicatorIntelLookup(BaseAction):
 
         # Set the status message based on the response
         if self._wait_for_results:
-            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_SUCCESS_WITH_RESULTS.format(count=len(response.get("results", [])), job_id=job_id)
+            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_SUCCESS_WITH_RESULTS.format(
+                count=len(response.get("results", [])), job_id=job_id
+            )
         else:
-            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_SUCCESS_INITIATED.format(job_id=job_id, status=status)
+            message = consts.ACTION_INDICATOR_INTEL_LOOKUP_SUCCESS_INITIATED.format(
+                job_id=job_id, status=status
+            )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, message)
 

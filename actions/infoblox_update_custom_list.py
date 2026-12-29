@@ -51,10 +51,14 @@ class UpdateCustomList(BaseAction):
                 try:
                     tags_parsed = json.loads(tags)
                     if not isinstance(tags_parsed, dict):
-                        return self._action_result.set_status(phantom.APP_ERROR, "Tags must be a valid JSON object")
+                        return self._action_result.set_status(
+                            phantom.APP_ERROR, "Tags must be a valid JSON object"
+                        )
                     self._param["tags"] = tags_parsed
                 except json.JSONDecodeError as e:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Invalid JSON format for tags: {e!s}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Invalid JSON format for tags: {e!s}"
+                    )
 
         return phantom.APP_SUCCESS
 
@@ -72,16 +76,22 @@ class UpdateCustomList(BaseAction):
             tuple: (status, response) - Status code and API response
         """
         endpoint = f"{consts.NAMED_LIST_ENDPOINT}/{custom_list_id}"
-        self._connector.debug_print(f"Reading custom list with ID: {custom_list_id} from endpoint: {endpoint}")
+        self._connector.debug_print(
+            f"Reading custom list with ID: {custom_list_id} from endpoint: {endpoint}"
+        )
 
-        ret_val, response = self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get")
+        ret_val, response = self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get"
+        )
 
         if phantom.is_fail(ret_val):
             # Check if this is a "not found" error
             error_message = self._action_result.get_message() or ""
             if "not found" in error_message.lower() or "404" in error_message:
                 return (
-                    self._action_result.set_status(phantom.APP_ERROR, f"Custom List not found with ID: {custom_list_id}"),
+                    self._action_result.set_status(
+                        phantom.APP_ERROR, f"Custom List not found with ID: {custom_list_id}"
+                    ),
                     None,
                 )
             return ret_val, None
@@ -108,7 +118,9 @@ class UpdateCustomList(BaseAction):
         # Handle items vs items_described conflict - API expects only one
         # Prioritize items_described (recommended format) over items
         if "items_described" in payload and "items" in payload:
-            self._connector.debug_print("Both 'items' and 'items_described' found. Removing 'items' to avoid API conflict.")
+            self._connector.debug_print(
+                "Both 'items' and 'items_described' found. Removing 'items' to avoid API conflict."
+            )
             payload.pop("items", None)
         elif "items_described" not in payload and "items" not in payload:
             # If neither exists, ensure at least items_described is present (even if empty)
@@ -151,7 +163,9 @@ class UpdateCustomList(BaseAction):
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
         endpoint = f"{consts.NAMED_LIST_ENDPOINT}/{custom_list_id}"
 
-        self._connector.debug_print(f"Updating custom list with payload: {json.dumps(payload, indent=2)}")
+        self._connector.debug_print(
+            f"Updating custom list with payload: {json.dumps(payload, indent=2)}"
+        )
 
         ret_val, response = self._connector.util.make_rest_call(
             endpoint=endpoint,
@@ -164,7 +178,10 @@ class UpdateCustomList(BaseAction):
         if phantom.is_fail(ret_val):
             # Check for duplicate name error
             error_message = self._action_result.get_message() or ""
-            if "duplicate name" in error_message.lower() or "already exists" in error_message.lower():
+            if (
+                "duplicate name" in error_message.lower()
+                or "already exists" in error_message.lower()
+            ):
                 return (
                     self._action_result.set_status(
                         phantom.APP_ERROR,
@@ -184,18 +201,26 @@ class UpdateCustomList(BaseAction):
         Returns:
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
-        self._connector.debug_print(f"Validating custom list update response: {json.dumps(response, indent=2)}")
+        self._connector.debug_print(
+            f"Validating custom list update response: {json.dumps(response, indent=2)}"
+        )
         if not response:
-            return self._action_result.set_status(phantom.APP_ERROR, "Empty response received from server")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Empty response received from server"
+            )
 
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format received from server")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format received from server"
+            )
 
         # Check for required fields in response
         required_fields = ["id", "name"]
         for field in required_fields:
             if field not in response.get("results", {}):
-                return self._action_result.set_status(phantom.APP_ERROR, f"Response missing required field: {field}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Response missing required field: {field}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -209,7 +234,9 @@ class UpdateCustomList(BaseAction):
             int: phantom.APP_SUCCESS on successful processing, phantom.APP_ERROR otherwise
         """
         try:
-            self._connector.debug_print(f"Processing custom list update response: {json.dumps(response, indent=2)}")
+            self._connector.debug_print(
+                f"Processing custom list update response: {json.dumps(response, indent=2)}"
+            )
             results = response.get("results", {})
 
             # Add the complete results data to action result
@@ -226,7 +253,9 @@ class UpdateCustomList(BaseAction):
             return phantom.APP_SUCCESS
 
         except Exception as e:
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error processing response: {e!s}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error processing response: {e!s}"
+            )
 
     def execute(self):
         """Execute update custom list action.
@@ -275,4 +304,6 @@ class UpdateCustomList(BaseAction):
         if phantom.is_fail(ret_val):
             return ret_val
 
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_UPDATE_NAMED_LIST_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_UPDATE_NAMED_LIST_SUCCESS_RESPONSE
+        )

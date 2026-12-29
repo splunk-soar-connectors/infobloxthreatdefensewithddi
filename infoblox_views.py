@@ -181,7 +181,9 @@ def display_get_iq_for_td_insight_details(provides, all_app_runs, context):
             insight = dict(data[0])
             key_recommendations = insight.get("key_recommendations")
             if isinstance(key_recommendations, list):
-                insight["key_recommendations"] = [rec for rec in key_recommendations if not _is_recommendation_action_taken(rec)]
+                insight["key_recommendations"] = [
+                    rec for rec in key_recommendations if not _is_recommendation_action_taken(rec)
+                ]
             # Normalize list-valued fields so the template can render them as
             # tags/bullets instead of a raw Python list repr.
             insight["threat_properties"] = _coerce_to_list(insight.get("threat_properties"))

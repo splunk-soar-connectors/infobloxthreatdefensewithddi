@@ -42,24 +42,37 @@ class ExecuteIqForTdRecommendationAction(BaseAction):
         """
         insight_id = self._param.get("insight_id", "")
         if "," in insight_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="insight_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="insight_id"),
+            )
 
-        ret_val = self._connector.validator.validate_path_identifier(self._action_result, insight_id, "insight_id")
+        ret_val = self._connector.validator.validate_path_identifier(
+            self._action_result, insight_id, "insight_id"
+        )
         if phantom.is_fail(ret_val):
             return ret_val
 
         recommendation_id = self._param.get("recommendation_id", "")
         if "," in recommendation_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="recommendation_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.ERROR_MULTIPLE_VALUES_NOT_SUPPORTED.format(key="recommendation_id"),
+            )
         self._recommendation_id = recommendation_id.strip()
         if not self._recommendation_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_MISSING_REQUIRED_PARAM.format(key="recommendation_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                consts.ERROR_MISSING_REQUIRED_PARAM.format(key="recommendation_id"),
+            )
 
         return phantom.APP_SUCCESS
 
     def __log_action_start(self):
         """Log the start of the action execution."""
-        self._connector.save_progress(consts.EXECUTION_START_MSG.format("Execute IQ for TD Recommendation Action"))
+        self._connector.save_progress(
+            consts.EXECUTION_START_MSG.format("Execute IQ for TD Recommendation Action")
+        )
 
     def __build_payload(self):
         """
@@ -88,7 +101,9 @@ class ExecuteIqForTdRecommendationAction(BaseAction):
         """
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
 
-        endpoint = consts.IQ_FOR_TD_INSIGHT_EXECUTE_ACTIONS_ENDPOINT.format(quote(str(self._param.get("insight_id")), safe=""))
+        endpoint = consts.IQ_FOR_TD_INSIGHT_EXECUTE_ACTIONS_ENDPOINT.format(
+            quote(str(self._param.get("insight_id")), safe="")
+        )
 
         self._connector.debug_print(f"Executing recommendation action with payload: {payload}")
 
@@ -111,7 +126,10 @@ class ExecuteIqForTdRecommendationAction(BaseAction):
             int: phantom.APP_SUCCESS if the response is well-formed, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict) or not isinstance(response.get("results"), list):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object with a 'results' list")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                "Invalid response format: expected JSON object with a 'results' list",
+            )
         return phantom.APP_SUCCESS
 
     def __handle_response(self, response):
@@ -131,15 +149,23 @@ class ExecuteIqForTdRecommendationAction(BaseAction):
         self._action_result.add_data(response)
 
         insight_id = self._param.get("insight_id")
-        summary = {"insight_id": insight_id, "recommendation_id": self._recommendation_id, "status": status}
+        summary = {
+            "insight_id": insight_id,
+            "recommendation_id": self._recommendation_id,
+            "status": status,
+        }
         self._action_result.update_summary(summary)
 
         if status != "succeeded":
             if result:
-                details = f"{result.get('reason', 'unknown')}: {result.get('message', '')}".strip(": ")
+                details = f"{result.get('reason', 'unknown')}: {result.get('message', '')}".strip(
+                    ": "
+                )
             else:
                 details = "No result returned for the requested recommendation ID"
-            message = consts.ACTION_EXECUTE_RECOMMENDATION_ACTION_FAILED.format(insight_id=insight_id, details=details)
+            message = consts.ACTION_EXECUTE_RECOMMENDATION_ACTION_FAILED.format(
+                insight_id=insight_id, details=details
+            )
             return self._action_result.set_status(phantom.APP_ERROR, message)
 
         message = consts.ACTION_EXECUTE_RECOMMENDATION_ACTION_SUCCESS.format(insight_id=insight_id)

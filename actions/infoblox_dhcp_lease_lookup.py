@@ -60,7 +60,9 @@ class DhcpLeaseLookup(BaseAction):
 
             # Check limit range
             if limit > consts.MAX_LIMIT:
-                return self._action_result.set_status(phantom.APP_ERROR, "Limit parameter must be less than or equal to 1000")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Limit parameter must be less than or equal to 1000"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -95,7 +97,9 @@ class DhcpLeaseLookup(BaseAction):
         self._connector.debug_print(f"Making GET request to {endpoint}")
         self._connector.debug_print(f"Query parameters: {params}")
 
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="get", params=params)
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="get", params=params
+        )
 
     def __handle_response(self, response):
         """
@@ -110,12 +114,16 @@ class DhcpLeaseLookup(BaseAction):
         """
         # Validate response structure using .get() for safe access
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: expected JSON object"
+            )
 
         # Check for results array
         results = response.get("results")
         if results is None:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: missing 'results' field"
+            )
 
         self._connector.debug_print("Processing DHCP leases response")
 
@@ -141,7 +149,9 @@ class DhcpLeaseLookup(BaseAction):
         self._action_result.update_summary(summary)
 
         # Generate success message
-        success_message = consts.ACTION_DHCP_LEASE_LOOKUP_SUCCESS_RESPONSE.format(count=total_leases)
+        success_message = consts.ACTION_DHCP_LEASE_LOOKUP_SUCCESS_RESPONSE.format(
+            count=total_leases
+        )
 
         return self._action_result.set_status(phantom.APP_SUCCESS, success_message)
 

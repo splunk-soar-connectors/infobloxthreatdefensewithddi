@@ -84,7 +84,9 @@ class CreateCustomList(BaseAction):
             for item in items.split(","):
                 item = item.strip()
                 # Remove surrounding quotes if present
-                if (item.startswith('"') and item.endswith('"')) or (item.startswith("'") and item.endswith("'")):
+                if (item.startswith('"') and item.endswith('"')) or (
+                    item.startswith("'") and item.endswith("'")
+                ):
                     item = item[1:-1]
                 if item:  # Only add non-empty items
                     item_list.append(item)
@@ -107,7 +109,9 @@ class CreateCustomList(BaseAction):
         """
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
 
-        self._connector.debug_print(f"Creating custom list with payload: {json.dumps(payload, indent=2)}")
+        self._connector.debug_print(
+            f"Creating custom list with payload: {json.dumps(payload, indent=2)}"
+        )
 
         # Make the API call
         ret_val, response = self._connector.util.make_rest_call(
@@ -123,7 +127,10 @@ class CreateCustomList(BaseAction):
             error_message = self._action_result.get_message() or "Unknown error occurred"
 
             # Handle "already exists" error
-            if "already exists" in error_message.lower() or "duplicate name" in error_message.lower():
+            if (
+                "already exists" in error_message.lower()
+                or "duplicate name" in error_message.lower()
+            ):
                 return self._action_result.set_status(
                     phantom.APP_ERROR,
                     f"List already exists: A custom list with the name '{self._param.get('name')}' already exists",
@@ -144,20 +151,28 @@ class CreateCustomList(BaseAction):
             int: phantom.APP_SUCCESS on valid response, phantom.APP_ERROR otherwise
         """
         if not isinstance(response, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid response format: Expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid response format: Expected JSON object"
+            )
 
         if "results" not in response:
-            return self._action_result.set_status(phantom.APP_ERROR, "Response missing 'results' field")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Response missing 'results' field"
+            )
 
         results = response.get("results", {})
         if not isinstance(results, dict):
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid results format: Expected JSON object")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid results format: Expected JSON object"
+            )
 
         # Check for required fields in results
         required_fields = ["id", "name", "type"]
         for field in required_fields:
             if field not in results:
-                return self._action_result.set_status(phantom.APP_ERROR, f"Response missing required field: {field}")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, f"Response missing required field: {field}"
+                )
 
         return phantom.APP_SUCCESS
 
@@ -173,7 +188,9 @@ class CreateCustomList(BaseAction):
         try:
             results = response.get("results", {})
 
-            self._connector.debug_print(f"Processing custom list creation response: {json.dumps(results, indent=2)}")
+            self._connector.debug_print(
+                f"Processing custom list creation response: {json.dumps(results, indent=2)}"
+            )
 
             # Add the complete results data to action result
             self._action_result.add_data({"results": results})
@@ -233,4 +250,6 @@ class CreateCustomList(BaseAction):
             return self._action_result.get_status()
 
         # Step 6: Return success
-        return self._action_result.set_status(phantom.APP_SUCCESS, consts.ACTION_CREATE_NAMED_LIST_SUCCESS_RESPONSE)
+        return self._action_result.set_status(
+            phantom.APP_SUCCESS, consts.ACTION_CREATE_NAMED_LIST_SUCCESS_RESPONSE
+        )

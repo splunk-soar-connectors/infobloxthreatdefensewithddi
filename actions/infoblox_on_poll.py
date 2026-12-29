@@ -58,7 +58,9 @@ class OnPoll(BaseAction):
         # insights on every run and permanently skip the rest. Scheduled runs are bounded by the
         # asset's IQ for TD filters instead.
         if self._is_poll_now:
-            self._container_count = self._normalize_poll_limit(param.get(phantom.APP_JSON_CONTAINER_COUNT))
+            self._container_count = self._normalize_poll_limit(
+                param.get(phantom.APP_JSON_CONTAINER_COUNT)
+            )
         else:
             self._container_count = None
 
@@ -93,7 +95,9 @@ class OnPoll(BaseAction):
             self._connector.save_progress(consts.INFOBLOX_IQ_FOR_TD_INSIGHTS_POLL_FINISH)
         else:
             self._connector.save_progress(f"Invalid ingestion type: {ingestion_type}")
-            return self._action_result.set_status(phantom.APP_ERROR, f"Invalid ingestion type: {ingestion_type}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Invalid ingestion type: {ingestion_type}"
+            )
 
         return self._action_result.set_status(phantom.APP_SUCCESS)
 
@@ -291,32 +295,58 @@ class OnPoll(BaseAction):
 
         # Add filter parameters if provided - only using the specified parameters
         if self._qname:
-            params["qname"] = ",".join(self._qname) if isinstance(self._qname, list) else self._qname
+            params["qname"] = (
+                ",".join(self._qname) if isinstance(self._qname, list) else self._qname
+            )
 
         if self._policy_name:
-            params["policy_name"] = ",".join(self._policy_name) if isinstance(self._policy_name, list) else self._policy_name
+            params["policy_name"] = (
+                ",".join(self._policy_name)
+                if isinstance(self._policy_name, list)
+                else self._policy_name
+            )
 
         if self._threat_level and self._threat_level != "ALL":
             params["threat_level"] = self._threat_level
             # If 'ALL' is selected, don't add the parameter so the API returns all severity levels
 
         if self._threat_class:
-            params["threat_class"] = ",".join(self._threat_class) if isinstance(self._threat_class, list) else self._threat_class
+            params["threat_class"] = (
+                ",".join(self._threat_class)
+                if isinstance(self._threat_class, list)
+                else self._threat_class
+            )
 
         if self._threat_family:
-            params["threat_family"] = ",".join(self._threat_family) if isinstance(self._threat_family, list) else self._threat_family
+            params["threat_family"] = (
+                ",".join(self._threat_family)
+                if isinstance(self._threat_family, list)
+                else self._threat_family
+            )
 
         if self._threat_indicator:
-            params["threat_indicator"] = ",".join(self._threat_indicator) if isinstance(self._threat_indicator, list) else self._threat_indicator
+            params["threat_indicator"] = (
+                ",".join(self._threat_indicator)
+                if isinstance(self._threat_indicator, list)
+                else self._threat_indicator
+            )
 
         if self._policy_action:
-            params["policy_action"] = ",".join(self._policy_action) if isinstance(self._policy_action, list) else self._policy_action
+            params["policy_action"] = (
+                ",".join(self._policy_action)
+                if isinstance(self._policy_action, list)
+                else self._policy_action
+            )
 
         if self._feed_name:
-            params["feed_name"] = ",".join(self._feed_name) if isinstance(self._feed_name, list) else self._feed_name
+            params["feed_name"] = (
+                ",".join(self._feed_name) if isinstance(self._feed_name, list) else self._feed_name
+            )
 
         if self._network:
-            params["network"] = ",".join(self._network) if isinstance(self._network, list) else self._network
+            params["network"] = (
+                ",".join(self._network) if isinstance(self._network, list) else self._network
+            )
 
         return params
 
@@ -406,7 +436,9 @@ class OnPoll(BaseAction):
         severity = event.get("severity", "")  # Severity level
 
         # Apply the new naming convention
-        container_name = f"{tclass} - {qname}" if tclass and qname else "Infoblox DNS Security Event"
+        container_name = (
+            f"{tclass} - {qname}" if tclass and qname else "Infoblox DNS Security Event"
+        )
 
         # Map severity to container severity using the constant from infoblox_consts
         container_severity = consts.SEVERITY_MAPPING.get(severity, "high")
@@ -431,7 +463,9 @@ class OnPoll(BaseAction):
             "severity": container_severity,
             "label": self._connector.get_config()
             .get("ingest", {})
-            .get("container_label"),  # Changed from 'security_event' to 'event' which is more standard
+            .get(
+                "container_label"
+            ),  # Changed from 'security_event' to 'event' which is more standard
             "data": event,
         }
 
@@ -444,7 +478,9 @@ class OnPoll(BaseAction):
                 if message == "Duplicate container found":
                     self._connector.debug_print(f"Using existing container with ID: {container_id}")
                 else:
-                    self._connector.debug_print(f"Successfully created container with ID: {container_id}")
+                    self._connector.debug_print(
+                        f"Successfully created container with ID: {container_id}"
+                    )
                 return container_id
             else:
                 self._connector.debug_print(f"Failed to create container: {message}")
@@ -519,7 +555,11 @@ class OnPoll(BaseAction):
         }
 
         # Filter out empty fields
-        cef_data = {response_key: response_value for response_key, response_value in temp_cef_data.items() if response_value}
+        cef_data = {
+            response_key: response_value
+            for response_key, response_value in temp_cef_data.items()
+            if response_value
+        }
 
         # Generate source data identifier for the artifact
         source_data_id = f"{qname}_{qip}_{event.get('event_time', '')}"
@@ -527,7 +567,9 @@ class OnPoll(BaseAction):
         # Create the artifact JSON
         artifact_json = {
             "name": (
-                f"{event.get('tclass', '')} - {qname}" if event.get("tclass", "") and qname else "Infoblox DNS Security Event"
+                f"{event.get('tclass', '')} - {qname}"
+                if event.get("tclass", "") and qname
+                else "Infoblox DNS Security Event"
             ),  # New naming convention using actual field name from API
             "container_id": container_id,
             "source_data_identifier": source_data_id,
@@ -577,7 +619,9 @@ class OnPoll(BaseAction):
         self._iq_for_td_assets = config.get("iq_for_td_assets", "")
         self._iq_for_td_user = config.get("iq_for_td_user", "")
 
-        if self._iq_for_td_date_created and not self._connector.validator.validate_rfc3339_datetime(self._iq_for_td_date_created):
+        if self._iq_for_td_date_created and not self._connector.validator.validate_rfc3339_datetime(
+            self._iq_for_td_date_created
+        ):
             return self._action_result.set_status(
                 phantom.APP_ERROR,
                 consts.ERROR_INVALID_RFC3339_DATETIME_FORMAT.format(key="iq_for_td_date_created"),
@@ -623,7 +667,9 @@ class OnPoll(BaseAction):
             self._connector.save_progress(consts.ACTION_IQ_FOR_TD_INSIGHTS_EMPTY)
             return phantom.APP_SUCCESS, response
 
-        self._connector.save_progress(consts.ACTION_IQ_FOR_TD_INSIGHTS_SUCCESS.format(count=len(insights)))
+        self._connector.save_progress(
+            consts.ACTION_IQ_FOR_TD_INSIGHTS_SUCCESS.format(count=len(insights))
+        )
 
         if self._container_count is not None and len(insights) > self._container_count:
             self._connector.save_progress(
@@ -636,7 +682,9 @@ class OnPoll(BaseAction):
         if phantom.is_fail(ret_val):
             return ret_val, None
 
-        self._connector.save_progress(consts.ACTION_IQ_FOR_TD_INSIGHTS_CONTAINERS_CREATED.format(count=containers_created))
+        self._connector.save_progress(
+            consts.ACTION_IQ_FOR_TD_INSIGHTS_CONTAINERS_CREATED.format(count=containers_created)
+        )
 
         return phantom.APP_SUCCESS, response
 
@@ -713,21 +761,29 @@ class OnPoll(BaseAction):
 
                 if not is_duplicate:
                     containers_created += 1
-                    self._connector.debug_print(consts.CONTAINER_CREATED_MSG.format(insight_id=insight_id))
+                    self._connector.debug_print(
+                        consts.CONTAINER_CREATED_MSG.format(insight_id=insight_id)
+                    )
 
                 # Create an artifact for this insight
                 artifact_id = self._create_artifact_for_insight(insight, container_id)
                 if artifact_id is not None:
-                    self._connector.debug_print(consts.ARTIFACT_CREATED_MSG.format(insight_id=insight_id))
+                    self._connector.debug_print(
+                        consts.ARTIFACT_CREATED_MSG.format(insight_id=insight_id)
+                    )
 
                 if (i + 1) % 10 == 0:
                     self._connector.save_progress(f"Processed {i + 1} of {len(insights)} insights")
 
             except Exception as e:
-                self._connector.debug_print(f"Error processing insight {insight.get('insight_id', 'unknown')}: {e!s}")
+                self._connector.debug_print(
+                    f"Error processing insight {insight.get('insight_id', 'unknown')}: {e!s}"
+                )
                 continue
 
-        self._connector.save_progress(f"Completed processing IQ for TD Insights. Created {containers_created} new containers.")
+        self._connector.save_progress(
+            f"Completed processing IQ for TD Insights. Created {containers_created} new containers."
+        )
         return phantom.APP_SUCCESS, containers_created
 
     def _create_container_for_insight(self, insight):
@@ -778,7 +834,9 @@ class OnPoll(BaseAction):
             ret_val, message, container_id = save_result
             if phantom.is_success(ret_val) and container_id is not None:
                 is_duplicate = message == "Duplicate container found"
-                self._connector.debug_print(f"{'Using existing' if is_duplicate else 'Successfully created'} container with ID: {container_id}")
+                self._connector.debug_print(
+                    f"{'Using existing' if is_duplicate else 'Successfully created'} container with ID: {container_id}"
+                )
                 return container_id, is_duplicate
             self._connector.debug_print(f"Failed to create container: {message}")
         else:
@@ -806,7 +864,9 @@ class OnPoll(BaseAction):
         Returns:
             str: SOAR container status (new, open, or closed)
         """
-        return consts.PHANTOM_CONTAINER_STATUS_MAP.get(str(status).strip().upper(), consts.DEFAULT_CONTAINER_STATUS)
+        return consts.PHANTOM_CONTAINER_STATUS_MAP.get(
+            str(status).strip().upper(), consts.DEFAULT_CONTAINER_STATUS
+        )
 
     @staticmethod
     def _format_cef_list(value):

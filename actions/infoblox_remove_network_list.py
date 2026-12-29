@@ -50,7 +50,9 @@ class RemoveNetworkList(BaseAction):
         endpoint = consts.NETWORK_LIST_DETAIL_ENDPOINT.format(network_list_id)
 
         # Make the DELETE call
-        return self._connector.util.make_rest_call(endpoint=endpoint, action_result=self._action_result, method="delete")
+        return self._connector.util.make_rest_call(
+            endpoint=endpoint, action_result=self._action_result, method="delete"
+        )
 
     def __handle_response(self, response):
         """
@@ -70,7 +72,10 @@ class RemoveNetworkList(BaseAction):
         self._action_result.update_summary(summary)
 
         # Set success message
-        self._action_result.set_status(phantom.APP_SUCCESS, consts.REMOVE_NETWORK_LIST_SUCCESS_MSG.format(self._param.get("network_list_id")))
+        self._action_result.set_status(
+            phantom.APP_SUCCESS,
+            consts.REMOVE_NETWORK_LIST_SUCCESS_MSG.format(self._param.get("network_list_id")),
+        )
 
         return phantom.APP_SUCCESS
 
@@ -97,10 +102,13 @@ class RemoveNetworkList(BaseAction):
             if hasattr(ret_val, "get_message"):
                 error_msg = ret_val.get_message()
                 if "404" in error_msg:
-                    return self._action_result.set_status(phantom.APP_ERROR, "Network List does not exist.")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, "Network List does not exist."
+                    )
                 elif "409" in error_msg or "cannot be deleted" in error_msg.lower():
                     return self._action_result.set_status(
-                        phantom.APP_ERROR, "Network list cannot be deleted as it is assigned to a security policy."
+                        phantom.APP_ERROR,
+                        "Network list cannot be deleted as it is assigned to a security policy.",
                     )
             return ret_val
 
