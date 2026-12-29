@@ -464,7 +464,6 @@ class InfobloxUtils:
         Returns:
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
-        import re
 
         # Debug logging
         self._connector.debug_print(f"Validating tag filter: {filter_string}")
@@ -850,7 +849,6 @@ class Validator:
         Returns:
             int: phantom.APP_SUCCESS if valid, phantom.APP_ERROR otherwise
         """
-        import re
 
         # Debug logging (optional)
         if connector:
