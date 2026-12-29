@@ -18,7 +18,6 @@ import phantom.app as phantom
 import infoblox_consts as consts
 from actions import BaseAction
 
-
 ALLOWED_INDICATOR_TYPES = {"host", "ip", "url", "email", "hash"}
 
 

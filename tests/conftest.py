@@ -17,7 +17,6 @@ import sys
 import types
 from pathlib import Path
 
-
 if importlib.util.find_spec("phantom") is None:
     phantom_package = types.ModuleType("phantom")
     phantom_package.__path__ = []
