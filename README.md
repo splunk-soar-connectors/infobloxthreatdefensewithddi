@@ -4,7 +4,7 @@ Publisher: Infoblox <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: Infoblox <br>
 Product Name: Infoblox Threat Defense with DDI <br>
-Minimum Product Version: 6.4.1
+Minimum Product Version: 7.0.0
 
 This app integrates with Infoblox Threat Defense with DDI to provide DNS security, threat intelligence, and centralized DDI (DNS, DHCP, and IP Address Management) capabilities. It enables automated lookups of IP and host asset data, and management of custom lists for security policies.
 

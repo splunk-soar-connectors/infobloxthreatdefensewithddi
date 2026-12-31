@@ -7,7 +7,7 @@
     "logo": "logo_infoblox.svg",
     "logo_dark": "logo_infoblox_dark.svg",
     "product_name": "Infoblox Threat Defense with DDI",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Infoblox",
     "license": "Copyright 2025-2026 Infoblox Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-10-12T12:05:09.249408Z",
     "package_name": "phantom_infoblox",
     "main_module": "infoblox_connector.py",
-    "min_phantom_version": "6.4.1",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -6308,9 +6308,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
