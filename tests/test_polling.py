@@ -22,10 +22,10 @@ class PollingCheckpointTest(unittest.TestCase):
         successful = parse_event_timestamp("2026-07-14T12:00:00.100Z")
         failed = parse_event_timestamp("2026-07-14T12:00:00.900Z")
 
-        self.assertEqual(successful, failed)
-        self.assertEqual(next_poll_start(successful), failed)
+        assert successful == failed
+        assert next_poll_start(successful) == failed
 
     def test_next_poll_does_not_advance_to_the_following_second(self):
         checkpoint = parse_event_timestamp("2026-07-14T12:00:00.999Z")
-        self.assertEqual(next_poll_start(checkpoint), checkpoint)
-        self.assertNotEqual(next_poll_start(checkpoint), checkpoint + 1)
+        assert next_poll_start(checkpoint) == checkpoint
+        assert next_poll_start(checkpoint) != checkpoint + 1
