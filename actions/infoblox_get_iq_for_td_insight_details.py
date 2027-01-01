@@ -1,4 +1,4 @@
-# File: infoblox_get_iq_for_td_insight_details.py
+# This source file is infoblox_get_iq_for_td_insight_details.py.
 #
 # Copyright 2026 Infoblox Inc.
 #

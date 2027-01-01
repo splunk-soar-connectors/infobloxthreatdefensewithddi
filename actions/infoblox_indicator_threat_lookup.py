@@ -1,4 +1,4 @@
-# File: infoblox_indicator_threat_lookup.py
+# This source file is infoblox_indicator_threat_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

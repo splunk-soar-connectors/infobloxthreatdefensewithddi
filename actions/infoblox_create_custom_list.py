@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# File: infoblox_create_custom_list.py
+# This source file is infoblox_create_custom_list.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

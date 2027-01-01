@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# File: infoblox_dhcp_lease_lookup.py
+# This source file is infoblox_dhcp_lease_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

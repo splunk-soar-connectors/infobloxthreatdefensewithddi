@@ -1,4 +1,4 @@
-# File: infoblox_host_asset_data_lookup.py
+# This source file is infoblox_host_asset_data_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

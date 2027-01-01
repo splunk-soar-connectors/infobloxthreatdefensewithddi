@@ -1,4 +1,4 @@
-# File: infoblox_dns_record_lookup.py
+# This source file is infoblox_dns_record_lookup.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

@@ -1,4 +1,4 @@
-# File: infoblox_on_poll.py
+# This source file is infoblox_on_poll.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

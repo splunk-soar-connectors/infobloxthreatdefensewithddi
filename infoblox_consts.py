@@ -1,4 +1,4 @@
-# File: infoblox_consts.py
+# This source file is infoblox_consts.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

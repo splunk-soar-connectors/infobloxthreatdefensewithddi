@@ -1,4 +1,4 @@
-# File: infoblox_remove_network_list.py
+# This source file is infoblox_remove_network_list.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

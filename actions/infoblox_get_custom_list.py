@@ -1,4 +1,4 @@
-# File: infoblox_get_custom_list.py
+# This source file is infoblox_get_custom_list.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

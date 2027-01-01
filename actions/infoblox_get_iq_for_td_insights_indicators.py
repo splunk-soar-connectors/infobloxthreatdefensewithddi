@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# File: infoblox_get_iq_for_td_insights_indicators.py
+# This source file is infoblox_get_iq_for_td_insights_indicators.py.
 #
 # Copyright (c) 2025-2026 Infoblox Inc.
 #

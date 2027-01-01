@@ -1,4 +1,4 @@
-# File: infoblox_get_indicator_intel_lookup_result.py
+# This source file is infoblox_get_indicator_intel_lookup_result.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

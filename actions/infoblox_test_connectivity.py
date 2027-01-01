@@ -1,4 +1,4 @@
-# File: infoblox_test_connectivity.py
+# This source file is infoblox_test_connectivity.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

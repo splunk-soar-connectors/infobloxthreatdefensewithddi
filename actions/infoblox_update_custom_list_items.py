@@ -1,4 +1,4 @@
-# File: infoblox_update_custom_list_items.py
+# This source file is infoblox_update_custom_list_items.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #

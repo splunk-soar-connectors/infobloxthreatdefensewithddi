@@ -1,4 +1,4 @@
-# File: infoblox_get_iq_for_td_insights_assets.py
+# This source file is infoblox_get_iq_for_td_insights_assets.py.
 #
 # Copyright 2025-2026 Infoblox Inc.
 #
